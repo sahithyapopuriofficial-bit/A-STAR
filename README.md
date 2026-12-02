@@ -1,6 +1,6 @@
 <h1>ExpNo 4 : Implement A* search algorithm for a Graph</h1> 
-<h3>Name:       </h3>
-<h3>Register Number:           </h3>
+<h3>Name: POPURI SAHITHYA      </h3>
+<h3>Register Number: 212225240106         </h3>
 <H3>Aim:</H3>
 <p>To ImplementA * Search algorithm for a Graph using Python 3.</p>
 <H3>Algorithm:</H3>
@@ -50,6 +50,75 @@
 
 ``````
 
+## PROGRAM/CODE:
+```
+
+import heapq
+
+def a_star(graph, heuristic, start, goal):
+
+    # Priority queue: (f_cost, g_cost, current_node, path)
+    pq = [(heuristic[start], 0, start, [start])]
+
+    visited = set()
+
+    while pq:
+
+        f_cost, g_cost, current, path = heapq.heappop(pq)
+
+        if current == goal:
+            print("Shortest Path:", " -> ".join(path))
+            print("Total Cost:", g_cost)
+            return
+
+        if current in visited:
+            continue
+
+        visited.add(current)
+
+        for neighbor, weight in graph[current]:
+
+            if neighbor not in visited:
+
+                new_g = g_cost + weight
+                new_f = new_g + heuristic[neighbor]
+
+                heapq.heappush(
+                    pq,
+                    (new_f, new_g, neighbor, path + [neighbor])
+                )
+
+    print("No path found!")
+
+
+# Number of vertices and edges
+n, m = map(int, input().split())
+
+# Create adjacency list
+graph = {}
+
+for _ in range(m):
+    u, v, w = input().split()
+    w = int(w)
+
+    graph.setdefault(u, []).append((v, w))
+    graph.setdefault(v, []).append((u, w))
+
+# Read heuristic values
+heuristic = {}
+
+for _ in range(n):
+    node, h = input().split()
+    heuristic[node] = int(h)
+
+# Start and goal nodes
+start = "A"
+goal = "J"
+
+# Execute A* Search
+a_star(graph, heuristic, start, goal)
+
+```
 <hr>
 <h2>Sample Graph I</h2>
 <hr>
@@ -89,6 +158,8 @@ J 0 <br>
 <hr>
 Path found: ['A', 'F', 'G', 'I', 'J']
 
+## OUTPUT:
+<img width="442" height="588" alt="image" src="https://github.com/user-attachments/assets/65d8d581-a48e-456a-9180-b69627a474b5" />
 
 <hr>
 <h2>Sample Graph II</h2>
@@ -109,7 +180,7 @@ E D 6 <br>
 D G 1 <br>
 A 11 <br>
 B 6 <br>
-C 99 <br>
+C 9 <br>
 E 7 <br>
 D 1 <br>
 G 0 <br>
@@ -117,3 +188,10 @@ G 0 <br>
 <h2>Sample Output</h2>
 <hr>
 Path found: ['A', 'E', 'D', 'G']
+
+## OUTPUT:
+<img width="446" height="391" alt="image" src="https://github.com/user-attachments/assets/50d723ea-51ec-46a4-9640-b0ce776555b3" />
+
+## RESULT:
+Thus the A* search algorithm is implemented successfully.
+
